@@ -8,17 +8,14 @@
          rel="stylesheet">
     <title>Apply!</title>
 </head>
+
+
 <body class = "application">
-
     <header>
-
         <nav class = "navbar">
-
                 <a href = "index.html"><h1 class = "logo">Nai Tutors</h1></a>
-
                 <div class = "navbar-links">
                     <a href = "#how-it-works"> How it works </a>
-                    <a href = "log-in.html"> Log in </a>
                 </div>
             </nav>
     </header>
@@ -27,47 +24,39 @@
 
         <section class = "application-form">
 
-            <form class = "form-grid">
-                
-                <div class = "side-content">
-                    <h3>Learning a bit <br>more about you</h3>
-                    <img src="/frontend/images/Student Studying Illustration.svg" alt="Student studying">
-                    <p>Step 1 out of 5</p>
-                </div>
+            <form form-grid>
+                <section class = "form-one form-grid hide">
+                    <div class = "side-content">
+                        <h3>Learning a bit <br>more about you</h3>
+                        <img src="/frontend/images/Student Studying Illustration.svg" alt="Student studying">
+                        <p>Step 1 out of 5</p>
+                    </div>
 
-                <div class = "form-group">
-                    <label for ="fname">First Name</label>
-                    <input type="text" id = "fname" name ="fname" required>
-                </div>
+                    <div class = "form-group">
+                        <label for ="fname">First Name</label>
+                        <input type="text" id = "fname" name ="fname" required>
+                    </div>
 
-                <div class = "form-group">
-                    <label for ="lname">Last Name</label>
-                    <input type="text" id = "lname" name ="lname" required>
-                </div>
+                    <div class = "form-group">
+                        <label for ="lname">Last Name</label>
+                        <input type="text" id = "lname" name ="lname" required>
+                    </div>
 
-                <div class = "form-group">
-                    <label for ="email">Email:</label>
-                    <input type="email" id = "email" name ="email" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="dob">Date of Birth</label>
-                    <input type="date" id="dob" name="dob" required>
-                </div>
-                
-                <div class = "form-group full-width">       
-                    <label for ="password">Password:</label>
-                    <input type="password" id = "password" name ="password" required>
-                </div>
+                    <div class = "form-group">
+                        <label for ="email">Email:</label>
+                        <input type="email" id = "email" name ="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+                    
 
-                <div class = "form-group full-width">       
-                    <label for ="confirm-password">Confirm Password:</label>
-                    <input type="password" id = "confirm-password" name ="confirm-password" required>
-                </div>
-
-                <div class="form-group full-width">
-                    <button type="submit" class = "submit-btn">Sign Up!</button>
-                </div>
+                    <div class="form-group full-width">
+                        <button type="submit" class = "submit-btn">Sign Up!</button>
+                    </div>
+                </section>
 
             </form>
         </section>
