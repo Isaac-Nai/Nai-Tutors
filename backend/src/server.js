@@ -1,5 +1,6 @@
 import express from "express"
 import cors from "cors"
+import helmet from "helmet"
 import dotenv from "dotenv"
 import pool from "./config/db.js"
 import applicationRouter from "./routes/applicationRoutes.js"
@@ -10,8 +11,12 @@ const app = express()
 
 // Middleware
 
-app.use(cors())
-app.use(express.json())
+app.use(helmet())
+app.use(cors({
+    origin: process.env.FRONTEND_URL || false,
+    methods: ['GET', 'POST']
+}))
+app.use(express.json({limit: '10kb'}))
 
 // Routes
 

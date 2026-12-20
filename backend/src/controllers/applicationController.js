@@ -35,8 +35,15 @@ export async function submitApplication(req, res) {
     notes,
   } = application;
 
+  let client;
+  let shouldDestroy = false;
+
   try {
-    const userResult = await pool.query(UPSERT_USER_QUERY, [
+
+    client = await pool.connect()
+    await client.query('BEGIN')
+
+    const userResult = await client.query(UPSERT_USER_QUERY, [
       firstName,
       lastName,
       email,
@@ -44,17 +51,36 @@ export async function submitApplication(req, res) {
     ]);
     const userId = userResult.rows[0].id;
 
-    await pool.query(INSERT_APPLICATION_QUERY, [
+    await client.query(INSERT_APPLICATION_QUERY, [
       userId,
       yearGroup,
       eligibilityBackground,
       notes || null,
     ]);
 
-    await sendApplicationNotification(application);
+    await client.query('COMMIT')
+
   } catch (err) {
-    console.error('Error submitting application:', err);
-    return res.status(500).json({ error: 'Failed to submit application' });
+    if (client) {
+      try {
+        await client.query('ROLLBACK') 
+      } catch(rollbackErr) {
+        shouldDestroy = true
+        console.error(rollbackErr)
+      }
+  
+      console.error('Error submitting application:', err);
+      return res.status(500).json({ error: 'Failed to submit application' });
+    }
+  }
+  finally {
+    if (client) {client.release(shouldDestroy)}
+  }
+  
+  try {
+    await sendApplicationNotification(application);
+  } catch (emailErr) {
+    console.error("Failed to send email notification: " , emailErr.message)
   }
 
   return res.status(201).json({ message: 'Application submitted successfully' });
