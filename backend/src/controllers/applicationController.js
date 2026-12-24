@@ -18,6 +18,16 @@ const INSERT_APPLICATION_QUERY = `
 `;
 
 export async function submitApplication(req, res) {
+
+  const website = req.body?.website
+
+  if (website !== undefined && website !== null && website !== '') {
+      console.log("Bot Detected")
+      return res.status(201).json({
+          message: "Application submitted successfully"
+      })
+  }
+
   const application = parseApplication(req.body);
 
   const validationError = validateApplication(application);
@@ -68,10 +78,9 @@ export async function submitApplication(req, res) {
         shouldDestroy = true
         console.error(rollbackErr)
       }
-  
-      console.error('Error submitting application:', err);
-      return res.status(500).json({ error: 'Failed to submit application' });
     }
+    console.error('Error submitting application:', err);
+    return res.status(500).json({ error: 'Failed to submit application' });
   }
   finally {
     if (client) {client.release(shouldDestroy)}
